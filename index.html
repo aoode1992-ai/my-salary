@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>استحقاقي برو ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="lock-screen">
+        <i class="fas fa-user-shield"></i>
+        <h2 style="font-family:'Changa'">استحقاقي برو</h2>
+        <p>يرجى إدخال رمز الأمان (1234)</p>
+        <input type="password" id="pin-input" maxlength="4" placeholder="****">
+        <button onclick="logic_checkPin()">دخول</button>
+        <p id="pin-error" style="color:#ff7675; margin-top:10px; display:none;">⚠️ الرمز غير صحيح!</p>
+    </div>
+
+    <div class="mobile-wrapper">
+        <header class="app-header">
+            <h2 id="app-title" style="margin:0; font-family:'Changa';">احسب راتبي ✨</h2>
+            <small id="display-user-name">مرحباً بك يا رائد وسمي عليوي</small>
+        </header>
+
+        <div class="content-area">
+            <div id="tab-salary" class="tab-content active">
+                <div class="card">
+                    <h3>💰 تفاصيل الراتب</h3>
+                    <input type="number" id="inp-basic" placeholder="الراتب الاسمي" oninput="runSalaryEngine()">
+                    <select id="inp-cert" onchange="runSalaryEngine()">
+                        <option value="0.35">بكالوريوس (35%)</option>
+                        <option value="0.45">ماجستير (45%)</option>
+                        <option value="1.00">دكتوراه (100%)</option>
+                    </select>
+                    <div style="display:flex; gap:10px; margin-top:10px;">
+                        <select id="inp-marital" onchange="runSalaryEngine()"><option value="50000">متزوج</option><option value="0">أعزب</option></select>
+                        <input type="number" id="inp-kids" value="1" placeholder="الأطفال" oninput="runSalaryEngine()">
+                    </div>
+                    <label>أقساط الديون:</label>
+                    <input type="number" id="inp-loans" placeholder="0" oninput="runSalaryEngine()">
+                </div>
+                <div class="card analytics-card">
+                    <div id="res-net">الصافي: 0 د.ع</div>
+                    <div class="stats-grid">
+                        <div class="s-box"><small>اليومية</small><b id="res-daily">0</b></div>
+                        <div class="s-box"><small>بالدولار</small><b id="res-usd">$0</b></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-career" class="tab-content">
+                <div class="card">
+                    <h3>📈 مسار الخدمة والترفيع</h3>
+                    <label>تاريخ الميلاد:</label><input type="date" id="inp-birth-date" onchange="runCareerEngine()">
+                    <label>آخر ترفيع حصلت عليه:</label><input type="date" id="inp-last-promo" onchange="runCareerEngine()">
+                </div>
+                <div class="card career-res-card">
+                    <div class="stats-grid">
+                        <div class="s-box"><small>متبقي للتقاعد</small><b id="res-retire">0 سنة</b></div>
+                        <div class="s-box"><small>الترفيع القادم</small><b id="res-next-promo">--/--</b></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-vault" class="tab-content">
+                <div class="card">
+                    <h3>📂 الخزنة الرقمية</h3>
+                    <input type="file" id="vault-input" accept="image/*" onchange="runVaultEngine(event)">
+                    <div id="vault-gallery"></div>
+                </div>
+            </div>
+
+            <div id="tab-settings" class="tab-content">
+                <div class="card">
+                    <h3>⚙️ إعدادات الحساب</h3>
+                    <label>اسم الموظف:</label>
+                    <input type="text" id="user-name-input" placeholder="أدخل اسمك" oninput="updateProfileName()">
+                    <button class="btn-pdf" style="margin-top:20px; background:#27ae60;" onclick="alert('تم حفظ البيانات بنجاح ✅')">حفظ التغييرات ✅</button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="ui_switchTab(0, 'tab-salary')"><i class="fas fa-wallet"></i><span>المالية</span></div>
+            <div class="nav-item" onclick="ui_switchTab(1, 'tab-career')"><i class="fas fa-chart-line"></i><span>المسار</span></div>
+            <div class="nav-item" onclick="ui_switchTab(2, 'tab-vault')"><i class="fas fa-vault"></i><span>الخزنة</span></div>
+            <div class="nav-item" onclick="ui_switchTab(3, 'tab-settings')"><i class="fas fa-user-gear"></i><span>الإعدادات</span></div>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
